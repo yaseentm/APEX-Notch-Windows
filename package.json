@@ -1,0 +1,24 @@
+{
+  "name": "apex-notch",
+  "version": "1.0.0",
+  "description": "APEX Notch desktop companion for Windows",
+  "main": "src/main.js",
+  "author": "yaseentm",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.apex.notch",
+    "productName": "APEX Notch",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["nsis", "portable"], "artifactName": "APEX-Notch-${version}-${arch}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  }
+}
