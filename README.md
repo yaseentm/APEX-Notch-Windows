@@ -11,6 +11,10 @@ A lightweight floating desktop shell inspired by the supplied APEX Notch referen
 
 > Important: This release is a desktop UI shell. It does not connect to an AI service or generate spoken AI answers yet. Speech recognition depends on Chromium/Web Speech API support and may require network access.
 
+## Build status
+
+The Windows build workflow installs dependencies directly with npm and does not require a committed lockfile.
+
 ## Run locally
 ```bash
 npm install
