@@ -37,22 +37,22 @@ jobs:
       - name: Build Windows installer and portable executable
         run: npm run dist
 
-      - name: Verify build output
+      - name: Verify both Windows executables
         shell: pwsh
         run: |
-          $files = Get-ChildItem -Path dist -File
-          if (-not $files) {
-            throw "Build failed: dist folder contains no files."
-          }
-          $files | Select-Object Name, Length
-          if (-not ($files.Name -match '\.exe$')) {
-            throw "Build failed: no Windows EXE was produced."
-          }
+          $setup = Get-Item "dist/APEX-Notch-Setup-1.0.0-x64.exe" -ErrorAction Stop
+          $portable = Get-Item "dist/APEX-Notch-Portable-1.0.0-x64.exe" -ErrorAction Stop
+          if ($setup.Length -lt 1MB) { throw "Installer EXE is unexpectedly small." }
+          if ($portable.Length -lt 1MB) { throw "Portable EXE is unexpectedly small." }
+          Write-Host "Installer: $($setup.Name) ($($setup.Length) bytes)"
+          Write-Host "Portable: $($portable.Name) ($($portable.Length) bytes)"
 
       - name: Upload Windows builds
         uses: actions/upload-artifact@v4
         with:
           name: APEX-Notch-Windows
-          path: dist/*
+          path: |
+            dist/APEX-Notch-Setup-1.0.0-x64.exe
+            dist/APEX-Notch-Portable-1.0.0-x64.exe
           if-no-files-found: error
           retention-days: 30
