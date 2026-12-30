@@ -1,21 +1,21 @@
 # APEX Notch for Windows
 
-A lightweight floating desktop shell inspired by the supplied APEX Notch reference.
+A lightweight floating desktop interface for Windows, built with Electron.
 
-## Features
+## Included features
 - Frameless, transparent, always-on-top desktop window.
 - Arabic-first compact Notch interface.
-- Text input UI and browser speech-recognition integration where the runtime supports it.
+- Text input interface.
+- Speech recognition through Chromium Web Speech API when supported by the runtime and available network services.
 - Pin, minimize, and close controls.
-- Windows installer (NSIS) and portable executable builds via GitHub Actions.
+- Windows NSIS installer and portable executable build targets.
 
-> Important: This release is a desktop UI shell. It does not connect to an AI service or generate spoken AI answers yet. Speech recognition depends on Chromium/Web Speech API support and may require network access.
-
-## Build status
-
-The Windows build workflow installs dependencies directly with npm and does not require a committed lockfile.
+## Important limitations
+This version is a desktop interface shell. It does **not** connect to an AI model, generate AI answers, or speak AI responses. Speech recognition only converts supported incoming speech to text; it is not an AI voice conversation. Web Speech API availability and network requirements depend on the Electron/Chromium runtime and the speech service.
 
 ## Run locally
+Requires Node.js 22 or later.
+
 ```bash
 npm install
 npm start
@@ -26,7 +26,8 @@ npm start
 npm install
 npm run dist
 ```
-Artifacts are generated in `dist/`.
 
-## Download
-Open the repository's **Actions** tab, choose the latest successful **Build APEX Notch for Windows** run, and download the `APEX-Notch-Windows` artifact.
+Build outputs are written to `dist/`. The GitHub Actions workflow builds both an NSIS installer and a portable executable and uploads them as the `APEX-Notch-Windows` artifact.
+
+## Download a build
+Open the repository's Actions tab, select the latest successful **Build APEX Notch for Windows** run, then download the `APEX-Notch-Windows` artifact.
