@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>APEX — Notch for Windows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="notch">
+    <header class="topbar">
+      <div class="brand"><span class="mark">A</span><div><b>APEX</b><small>NOTCH FOR WINDOWS</small></div></div>
+      <div class="window-actions"><button id="pin" title="إبقاء النافذة في المقدمة">⌖</button><button id="minimize" title="تصغير">−</button><button id="close" title="إغلاق">×</button></div>
+    </header>
+    <section class="hero">
+      <div class="orb"><span></span></div>
+      <div class="copy"><h1 id="status">جاهز للتحدث</h1><p id="hint">اضغط على الميكروفون وابدأ الحديث</p></div>
+      <button class="mic" id="mic" aria-label="بدء التحدث">🎙</button>
+    </section>
+    <form id="form" class="composer">
+      <input id="message" autocomplete="off" placeholder="اكتب رسالتك هنا..." aria-label="رسالتك">
+      <button type="submit">إرسال</button>
+    </form>
+    <footer><span class="live"></span> Voice + Text Enabled <span class="version">APEX v1.0</span></footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
