@@ -1,24 +1,54 @@
 name: Build APEX Notch for Windows
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: apex-notch-windows-build
+  cancel-in-progress: true
+
 jobs:
   build:
+    name: Build installer and portable app
     runs-on: windows-latest
+    timeout-minutes: 30
+
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
-      - name: Setup Node.js
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install dependencies
-        run: npm install
-      - name: Build installer and portable EXE
+        run: npm install --no-audit --no-fund
+
+      - name: Verify package metadata
+        run: npm pkg get name version main scripts
+
+      - name: Build Windows installer and portable executable
         run: npm run dist
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path dist -File
+          if (-not $files) {
+            throw "Build failed: dist folder contains no files."
+          }
+          $files | Select-Object Name, Length
+          if (-not ($files.Name -match '\.exe$')) {
+            throw "Build failed: no Windows EXE was produced."
+          }
+
       - name: Upload Windows builds
         uses: actions/upload-artifact@v4
         with:
